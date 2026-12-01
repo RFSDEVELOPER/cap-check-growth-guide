@@ -38,6 +38,11 @@ export interface ShopProduct {
   deliveryDays: number;
   image: string;
   badge: string | null;
+  /** Package size registered in the admin area; zero or missing means not filled in. */
+  weightKg?: number;
+  heightCm?: number;
+  widthCm?: number;
+  lengthCm?: number;
 }
 
 export interface AffiliateProduct {

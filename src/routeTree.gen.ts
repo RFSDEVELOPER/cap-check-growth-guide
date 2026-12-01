@@ -25,6 +25,7 @@ import { Route as TermosRouteImport } from './routes/termos'
 import { Route as TrocasRouteImport } from './routes/trocas'
 import { Route as AuthenticatedAdminRouteRouteImport } from './routes/_authenticated/admin/route'
 import { Route as AuthenticatedContaRouteImport } from './routes/_authenticated/conta'
+import { Route as LojaSlugRouteImport } from './routes/loja_.$slug'
 import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin/index'
 import { Route as AuthenticatedAdminAdministradoresRouteImport } from './routes/_authenticated/admin/administradores'
 import { Route as AuthenticatedAdminAfiliadosRouteImport } from './routes/_authenticated/admin/afiliados'
@@ -117,6 +118,11 @@ const AuthenticatedContaRoute = AuthenticatedContaRouteImport.update({
   path: '/conta',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const LojaSlugRoute = LojaSlugRouteImport.update({
+  id: '/loja_/$slug',
+  path: '/loja/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AuthenticatedAdminIndexRoute = AuthenticatedAdminIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -205,6 +211,7 @@ export interface FileRoutesByFullPath {
   '/trocas': typeof TrocasRoute
   '/admin': typeof AuthenticatedAdminRouteRouteWithChildren
   '/conta': typeof AuthenticatedContaRoute
+  '/loja/$slug': typeof LojaSlugRoute
   '/admin/administradores': typeof AuthenticatedAdminAdministradoresRoute
   '/admin/afiliados': typeof AuthenticatedAdminAfiliadosRoute
   '/admin/assinaturas': typeof AuthenticatedAdminAssinaturasRoute
@@ -233,6 +240,7 @@ export interface FileRoutesByTo {
   '/termos': typeof TermosRoute
   '/trocas': typeof TrocasRoute
   '/conta': typeof AuthenticatedContaRoute
+  '/loja/$slug': typeof LojaSlugRoute
   '/admin/administradores': typeof AuthenticatedAdminAdministradoresRoute
   '/admin/afiliados': typeof AuthenticatedAdminAfiliadosRoute
   '/admin/assinaturas': typeof AuthenticatedAdminAssinaturasRoute
@@ -264,6 +272,7 @@ export interface FileRoutesById {
   '/trocas': typeof TrocasRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRouteRouteWithChildren
   '/_authenticated/conta': typeof AuthenticatedContaRoute
+  '/loja_/$slug': typeof LojaSlugRoute
   '/_authenticated/admin/administradores': typeof AuthenticatedAdminAdministradoresRoute
   '/_authenticated/admin/afiliados': typeof AuthenticatedAdminAfiliadosRoute
   '/_authenticated/admin/assinaturas': typeof AuthenticatedAdminAssinaturasRoute
@@ -295,6 +304,7 @@ export interface FileRouteTypes {
     | '/trocas'
     | '/admin'
     | '/conta'
+    | '/loja/$slug'
     | '/admin/administradores'
     | '/admin/afiliados'
     | '/admin/assinaturas'
@@ -323,6 +333,7 @@ export interface FileRouteTypes {
     | '/termos'
     | '/trocas'
     | '/conta'
+    | '/loja/$slug'
     | '/admin/administradores'
     | '/admin/afiliados'
     | '/admin/assinaturas'
@@ -353,6 +364,7 @@ export interface FileRouteTypes {
     | '/trocas'
     | '/_authenticated/admin'
     | '/_authenticated/conta'
+    | '/loja_/$slug'
     | '/_authenticated/admin/administradores'
     | '/_authenticated/admin/afiliados'
     | '/_authenticated/admin/assinaturas'
@@ -382,6 +394,7 @@ export interface RootRouteChildren {
   SobreRoute: typeof SobreRoute
   TermosRoute: typeof TermosRoute
   TrocasRoute: typeof TrocasRoute
+  LojaSlugRoute: typeof LojaSlugRoute
   ApiPublicMercadopagoWebhookRoute: typeof ApiPublicMercadopagoWebhookRoute
 }
 
@@ -498,6 +511,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/conta'
       preLoaderRoute: typeof AuthenticatedContaRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/loja_/$slug': {
+      id: '/loja_/$slug'
+      path: '/loja/$slug'
+      fullPath: '/loja/$slug'
+      preLoaderRoute: typeof LojaSlugRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/_authenticated/admin/': {
       id: '/_authenticated/admin/'
@@ -649,6 +669,7 @@ const rootRouteChildren: RootRouteChildren = {
   SobreRoute: SobreRoute,
   TermosRoute: TermosRoute,
   TrocasRoute: TrocasRoute,
+  LojaSlugRoute: LojaSlugRoute,
   ApiPublicMercadopagoWebhookRoute: ApiPublicMercadopagoWebhookRoute,
 }
 export const routeTree = rootRouteImport

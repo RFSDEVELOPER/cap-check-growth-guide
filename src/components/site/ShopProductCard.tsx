@@ -1,4 +1,4 @@
-import { useNavigate } from "@tanstack/react-router";
+import { Link, useNavigate } from "@tanstack/react-router";
 import { ShoppingBag } from "lucide-react";
 import { toast } from "sonner";
 
@@ -22,7 +22,11 @@ export function ShopProductCard({
 
   return (
     <article className="group flex flex-col overflow-hidden rounded-3xl border border-border bg-card transition-shadow hover:shadow-lift">
-      <div className="relative aspect-square overflow-hidden bg-sage">
+      <Link
+        to="/loja/$slug"
+        params={{ slug: product.id }}
+        className="relative block aspect-square overflow-hidden bg-sage"
+      >
         <img
           src={product.image}
           alt={product.name}
@@ -43,10 +47,14 @@ export function ShopProductCard({
             </span>
           )}
         </div>
-      </div>
+      </Link>
       <div className="flex flex-1 flex-col p-5">
         <span className="eyebrow text-copper">{CATEGORY_LABEL[product.category]}</span>
-        <h3 className="mt-2 text-xl leading-tight">{product.name}</h3>
+        <h3 className="mt-2 text-xl leading-tight">
+          <Link to="/loja/$slug" params={{ slug: product.id }} className="hover:underline">
+            {product.name}
+          </Link>
+        </h3>
         <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">
           {product.description}
         </p>

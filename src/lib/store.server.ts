@@ -110,6 +110,10 @@ export async function loadCatalog(
         (p.image_url && images.get(p.image_url)) ||
         fallbackImage(p.id, p.category as ProductCategory),
       badge: p.badge,
+      weightKg: Number(p.weight_kg ?? 0),
+      heightCm: Number(p.height_cm ?? 0),
+      widthCm: Number(p.width_cm ?? 0),
+      lengthCm: Number(p.length_cm ?? 0),
     })),
     affiliates: (affiliates.data ?? [])
       .filter((p) => !!p.url && p.url !== "#")
