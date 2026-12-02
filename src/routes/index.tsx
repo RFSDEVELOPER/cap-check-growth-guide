@@ -139,7 +139,7 @@ function Index() {
                 </Link>
               </Button>
               <Button asChild variant="pill-outline" size="xl">
-                <a href="#planos">Ver planos</a>
+                <Link to="/planos">Ver planos</Link>
               </Button>
             </div>
             <p className="mt-8 text-sm text-muted-foreground">Questionário sem cartão de crédito</p>
@@ -213,7 +213,12 @@ function Index() {
                 <PlanCard key={p.id} plan={p} />
               ))}
             </div>
-            <p className="mx-auto mt-8 max-w-lg text-center text-xs text-muted-foreground">
+            <p className="mt-8 text-center text-sm">
+              <Link to="/planos" className="underline underline-offset-4 hover:text-copper">
+                Ver todos os planos
+              </Link>
+            </p>
+            <p className="mx-auto mt-4 max-w-lg text-center text-xs text-muted-foreground">
               Produtos sem prescrição médica. Não sabe por onde começar?{" "}
               <Link to="/avaliacao" className="text-foreground underline underline-offset-4">
                 Responda ao questionário de rotina capilar.

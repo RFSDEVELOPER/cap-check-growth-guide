@@ -9,7 +9,7 @@ import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/s
 
 const NAV = [
   { href: "/#como-funciona", label: "Como funciona" },
-  { href: "/#planos", label: "Planos" },
+  { href: "/planos", label: "Planos" },
   { href: "/loja", label: "Loja" },
   { href: "/#perguntas", label: "Perguntas" },
 ];

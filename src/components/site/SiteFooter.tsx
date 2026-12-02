@@ -25,9 +25,9 @@ export function SiteFooter() {
               </a>
             </li>
             <li>
-              <a href="/#planos" className="hover:text-copper">
+              <Link to="/planos" className="hover:text-copper">
                 Planos
-              </a>
+              </Link>
             </li>
             <li>
               <Link to="/loja" className="hover:text-copper">

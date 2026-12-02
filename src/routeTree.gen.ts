@@ -17,6 +17,7 @@ import { Route as CarrinhoRouteImport } from './routes/carrinho'
 import { Route as ContatoRouteImport } from './routes/contato'
 import { Route as LojaRouteImport } from './routes/loja'
 import { Route as ParceirosRouteImport } from './routes/parceiros'
+import { Route as PlanosRouteImport } from './routes/planos'
 import { Route as PrivacidadeRouteImport } from './routes/privacidade'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
@@ -77,6 +78,11 @@ const LojaRoute = LojaRouteImport.update({
 const ParceirosRoute = ParceirosRouteImport.update({
   id: '/parceiros',
   path: '/parceiros',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PlanosRoute = PlanosRouteImport.update({
+  id: '/planos',
+  path: '/planos',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PrivacidadeRoute = PrivacidadeRouteImport.update({
@@ -209,6 +215,7 @@ export interface FileRoutesByFullPath {
   '/contato': typeof ContatoRoute
   '/loja': typeof LojaRoute
   '/parceiros': typeof ParceirosRoute
+  '/planos': typeof PlanosRoute
   '/privacidade': typeof PrivacidadeRoute
   '/reset-password': typeof ResetPasswordRoute
   '/robots.txt': typeof RobotsDottxtRoute
@@ -240,6 +247,7 @@ export interface FileRoutesByTo {
   '/contato': typeof ContatoRoute
   '/loja': typeof LojaRoute
   '/parceiros': typeof ParceirosRoute
+  '/planos': typeof PlanosRoute
   '/privacidade': typeof PrivacidadeRoute
   '/reset-password': typeof ResetPasswordRoute
   '/robots.txt': typeof RobotsDottxtRoute
@@ -272,6 +280,7 @@ export interface FileRoutesById {
   '/contato': typeof ContatoRoute
   '/loja': typeof LojaRoute
   '/parceiros': typeof ParceirosRoute
+  '/planos': typeof PlanosRoute
   '/privacidade': typeof PrivacidadeRoute
   '/reset-password': typeof ResetPasswordRoute
   '/robots.txt': typeof RobotsDottxtRoute
@@ -305,6 +314,7 @@ export interface FileRouteTypes {
     | '/contato'
     | '/loja'
     | '/parceiros'
+    | '/planos'
     | '/privacidade'
     | '/reset-password'
     | '/robots.txt'
@@ -336,6 +346,7 @@ export interface FileRouteTypes {
     | '/contato'
     | '/loja'
     | '/parceiros'
+    | '/planos'
     | '/privacidade'
     | '/reset-password'
     | '/robots.txt'
@@ -367,6 +378,7 @@ export interface FileRouteTypes {
     | '/contato'
     | '/loja'
     | '/parceiros'
+    | '/planos'
     | '/privacidade'
     | '/reset-password'
     | '/robots.txt'
@@ -400,6 +412,7 @@ export interface RootRouteChildren {
   ContatoRoute: typeof ContatoRoute
   LojaRoute: typeof LojaRoute
   ParceirosRoute: typeof ParceirosRoute
+  PlanosRoute: typeof PlanosRoute
   PrivacidadeRoute: typeof PrivacidadeRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
   RobotsDottxtRoute: typeof RobotsDottxtRoute
@@ -467,6 +480,13 @@ declare module '@tanstack/react-router' {
       path: '/parceiros'
       fullPath: '/parceiros'
       preLoaderRoute: typeof ParceirosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/planos': {
+      id: '/planos'
+      path: '/planos'
+      fullPath: '/planos'
+      preLoaderRoute: typeof PlanosRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/privacidade': {
@@ -683,6 +703,7 @@ const rootRouteChildren: RootRouteChildren = {
   ContatoRoute: ContatoRoute,
   LojaRoute: LojaRoute,
   ParceirosRoute: ParceirosRoute,
+  PlanosRoute: PlanosRoute,
   PrivacidadeRoute: PrivacidadeRoute,
   ResetPasswordRoute: ResetPasswordRoute,
   RobotsDottxtRoute: RobotsDottxtRoute,

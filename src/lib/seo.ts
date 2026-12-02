@@ -1,6 +1,7 @@
 /** Public pages listed in the sitemap. */
 export const PUBLIC_PATHS = [
   "/",
+  "/planos",
   "/loja",
   "/parceiros",
   "/avaliacao",
