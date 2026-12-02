@@ -1,31 +1,20 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, Info, ShoppingBag } from "lucide-react";
-import { useState } from "react";
+import { ArrowRight, ShoppingBag } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
-import { ProductCard } from "@/components/site/ProductCard";
 import { ShopProductCard } from "@/components/site/ShopProductCard";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { SiteHeader } from "@/components/site/SiteHeader";
-import { cn } from "@/lib/utils";
-import { CATEGORY_LABEL, type ProductCategory } from "@/lib/catalog";
 import { storefrontQuery, useStorefront } from "@/lib/storefront";
 
 export const Route = createFileRoute("/loja")({
   loader: ({ context }) => context.queryClient.ensureQueryData(storefrontQuery),
   head: () => ({
     meta: [
-      { title: "Loja Cia Cap — Cuidados para o cabelo e o couro cabeludo" },
-      {
-        name: "description",
-        content:
-          "Shampoos, tônicos e suplementos selecionados para a sua rotina de cuidados capilares.",
-      },
-      { property: "og:title", content: "Loja Cia Cap — Cuidados para o cabelo e o couro cabeludo" },
-      {
-        property: "og:description",
-        content: "Produtos selecionados de lojas parceiras para completar sua rotina capilar.",
-      },
+      { title: "Loja Cia Cap — produtos próprios" },
+      { name: "description", content: "Loja Cia Cap — produtos próprios" },
+      { property: "og:title", content: "Loja Cia Cap — produtos próprios" },
+      { property: "og:description", content: "Loja Cia Cap — produtos próprios" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -33,14 +22,8 @@ export const Route = createFileRoute("/loja")({
   component: Loja,
 });
 
-type Filter = "todos" | ProductCategory;
-
 function Loja() {
   const store = useStorefront();
-  const PRODUCTS = store.affiliates;
-  const [filter, setFilter] = useState<Filter>("todos");
-  const filters: Filter[] = ["todos", ...(Object.keys(CATEGORY_LABEL) as ProductCategory[])];
-  const list = filter === "todos" ? PRODUCTS : PRODUCTS.filter((p) => p.category === filter);
 
   return (
     <div className="min-h-screen">
@@ -51,8 +34,7 @@ function Loja() {
           Produtos que completam sua rotina
         </h1>
         <p className="mt-4 max-w-xl text-muted-foreground">
-          Produtos da marca Cia Cap e itens selecionados de lojas parceiras para a rotina de quem
-          trata a queda.
+          Produtos da marca Cia Cap para a sua rotina de cuidados capilares.
         </p>
 
         <section className="mt-12">
@@ -79,42 +61,6 @@ function Loja() {
             ))}
           </div>
         </section>
-
-        <h2 className="mt-20 text-3xl">Indicados nas lojas parceiras</h2>
-        <p className="mt-1 text-muted-foreground">
-          Itens que recomendamos no Mercado Livre e no TikTok Shop.
-        </p>
-        <div className="-mx-5 mt-6 flex gap-2 overflow-x-auto px-5 pb-2 md:mx-0 md:px-0">
-          {filters.map((f) => (
-            <button
-              key={f}
-              type="button"
-              onClick={() => setFilter(f)}
-              className={cn(
-                "shrink-0 rounded-full border px-4 py-2 text-sm transition-colors",
-                filter === f
-                  ? "border-primary bg-primary text-primary-foreground"
-                  : "border-border bg-card hover:bg-secondary",
-              )}
-            >
-              {f === "todos" ? "Todos" : CATEGORY_LABEL[f]}
-            </button>
-          ))}
-        </div>
-
-        <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {list.map((p) => (
-            <ProductCard key={p.id} product={p} />
-          ))}
-        </div>
-
-        <div className="mt-10 flex gap-3 rounded-2xl bg-secondary/70 p-5 text-sm text-muted-foreground">
-          <Info className="size-5 shrink-0 text-primary" />
-          <p>
-            Alguns links são de afiliados: podemos receber uma comissão quando você compra, sem
-            custo extra. Produtos não substituem a avaliação médica.
-          </p>
-        </div>
 
         <div className="mt-16 rounded-[2rem] bg-forest-glow p-8 text-forest-foreground md:flex md:items-center md:justify-between md:p-12">
           <div>

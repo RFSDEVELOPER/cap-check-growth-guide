@@ -35,6 +35,11 @@ export function SiteFooter() {
               </Link>
             </li>
             <li>
+              <Link to="/parceiros" className="hover:text-copper">
+                Parceiros
+              </Link>
+            </li>
+            <li>
               <Link to="/avaliacao" className="hover:text-copper">
                 Questionário capilar
               </Link>

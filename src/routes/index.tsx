@@ -235,8 +235,8 @@ function Index() {
                 </p>
               </div>
               <Button asChild variant="pill-outline" size="xl" className="self-start md:self-auto">
-                <Link to="/loja">
-                  Ver a loja <ArrowRight />
+                <Link to="/parceiros">
+                  Ver indicações <ArrowRight />
                 </Link>
               </Button>
             </div>
