@@ -14,6 +14,7 @@ import { ProductCard } from "@/components/site/ProductCard";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { storefrontQuery, useStorefront } from "@/lib/storefront";
+import { FAQ } from "@/lib/faq";
 
 export const Route = createFileRoute("/")({
   loader: ({ context }) => context.queryClient.ensureQueryData(storefrontQuery),
@@ -80,29 +81,6 @@ const CATEGORIES = [
   {
     name: "Suplementos",
     text: "Complementam a alimentação quando indicados. Não substituem uma dieta equilibrada nem acompanhamento de saúde.",
-  },
-];
-
-const FAQ = [
-  {
-    q: "Preciso de receita médica para comprar?",
-    a: "Os produtos apresentados nesta proposta são dermocosméticos, tônicos, shampoos para o couro cabeludo e suplementos sem exigência de receita médica. Não oferecemos consultas por telemedicina nem emissão de receitas. Confira sempre a composição, a indicação e as restrições de cada produto.",
-  },
-  {
-    q: "Como os produtos chegam até mim?",
-    a: "Os produtos Cia Cap são comprados pelo carrinho e enviados para o endereço informado no pedido. O prazo é mostrado na compra; você acompanha o status, a previsão de entrega e o rastreio, quando disponível, na sua conta. Nos links de afiliados, a compra e a entrega são feitas pela loja parceira.",
-  },
-  {
-    q: "Posso cancelar a assinatura quando quiser?",
-    a: "Sim. Os planos não têm fidelidade. Você pode solicitar o cancelamento pela sua conta para interromper as próximas cobranças. Confira as condições da assinatura antes de contratar.",
-  },
-  {
-    q: "Os produtos garantem o fim da queda ou o crescimento do cabelo?",
-    a: "Não. Os efeitos dependem do produto e de características individuais; não prometemos cura, crescimento ou resultados garantidos. O questionário oferece sugestões de cuidados, não diagnóstico. Queda repentina, falhas, dor ou irritação persistente precisam de avaliação por um profissional de saúde.",
-  },
-  {
-    q: "O que encontro na loja?",
-    a: "Produtos Cia Cap e opções de lojas parceiras, incluindo dermocosméticos, tônicos, shampoos para o couro cabeludo e suplementos. Alguns links são de afiliados: podemos receber uma comissão, sem custo extra para você. Consulte o rótulo e as precauções de uso, especialmente para suplementos.",
   },
 ];
 
@@ -293,7 +271,7 @@ function Index() {
               <h2 className="mt-3 text-4xl md:text-5xl">Perguntas frequentes</h2>
             </div>
             <Accordion type="single" collapsible defaultValue="item-0">
-              {FAQ.map((f, i) => (
+              {FAQ.slice(0, 3).map((f, i) => (
                 <AccordionItem key={f.q} value={`item-${i}`}>
                   <AccordionTrigger className="py-5 text-left font-display text-lg font-normal hover:no-underline">
                     {f.q}
@@ -305,6 +283,11 @@ function Index() {
               ))}
             </Accordion>
           </div>
+          <p className="mt-8 text-sm md:ml-[calc(100%/2.4)]">
+            <Link to="/ajuda" className="underline underline-offset-4 hover:text-copper">
+              Ver todas as dúvidas
+            </Link>
+          </p>
         </section>
 
         {/* Final CTA */}

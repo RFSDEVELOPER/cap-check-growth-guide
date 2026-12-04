@@ -54,6 +54,11 @@ export function SiteFooter() {
           </p>
           <ul className="mt-4 space-y-2">
             <li>
+              <Link to="/ajuda" className="hover:text-copper">
+                Ajuda
+              </Link>
+            </li>
+            <li>
               <Link to="/privacidade" className="hover:text-copper">
                 Política de Privacidade
               </Link>

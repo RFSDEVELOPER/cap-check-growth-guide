@@ -10,6 +10,7 @@ export const PUBLIC_PATHS = [
   "/trocas",
   "/sobre",
   "/contato",
+  "/ajuda",
 ];
 
 /** Areas that search engines should not crawl (private or transactional). */

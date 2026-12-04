@@ -52,3 +52,5 @@ use the editor.
 - Define only the Cloud public URL and publishable key for both browser env access forms in Vite, with managed public defaults; this prevents missing build-time configuration from blanking the app without exposing server secrets or changing generated clients.
 
 - Keep the questionnaire at `/questionario` and retain `/avaliacao` as a permanent redirect with its original query string; legacy shared links must keep working without changing pending-answer storage.
+
+- Share help questions through `src/lib/faq.ts` so the home excerpt and grouped help page retain identical answers without importing route modules.

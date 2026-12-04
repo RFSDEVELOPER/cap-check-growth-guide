@@ -11,8 +11,8 @@ const NAV = [
   { href: "/#como-funciona", label: "Como funciona" },
   { href: "/planos", label: "Planos" },
   { href: "/loja", label: "Loja" },
-  { href: "/#perguntas", label: "Perguntas" },
-];
+  { href: "/ajuda", label: "Ajuda" },
+] as const;
 
 export function Logo() {
   return (
@@ -55,11 +55,25 @@ export function SiteHeader() {
         <Logo />
 
         <nav className="hidden items-center gap-8 text-sm text-muted-foreground md:flex">
-          {NAV.map((item) => (
-            <a key={item.href} href={item.href} className="transition-colors hover:text-foreground">
-              {item.label}
-            </a>
-          ))}
+          {NAV.map((item) =>
+            item.href === "/#como-funciona" ? (
+              <a
+                key={item.href}
+                href={item.href}
+                className="transition-colors hover:text-foreground"
+              >
+                {item.label}
+              </a>
+            ) : (
+              <Link
+                key={item.href}
+                to={item.href}
+                className="transition-colors hover:text-foreground"
+              >
+                {item.label}
+              </Link>
+            ),
+          )}
         </nav>
 
         <div className="hidden items-center gap-2 md:flex">
@@ -94,16 +108,27 @@ export function SiteHeader() {
             <SheetContent side="right" className="w-[85%] bg-background">
               <SheetTitle className="sr-only">Menu</SheetTitle>
               <div className="mt-8 flex flex-col gap-1">
-                {NAV.map((item) => (
-                  <a
-                    key={item.href}
-                    href={item.href}
-                    onClick={() => setOpen(false)}
-                    className="rounded-lg px-3 py-3 font-display text-2xl text-foreground hover:bg-secondary"
-                  >
-                    {item.label}
-                  </a>
-                ))}
+                {NAV.map((item) =>
+                  item.href === "/#como-funciona" ? (
+                    <a
+                      key={item.href}
+                      href={item.href}
+                      onClick={() => setOpen(false)}
+                      className="rounded-lg px-3 py-3 font-display text-2xl text-foreground hover:bg-secondary"
+                    >
+                      {item.label}
+                    </a>
+                  ) : (
+                    <Link
+                      key={item.href}
+                      to={item.href}
+                      onClick={() => setOpen(false)}
+                      className="rounded-lg px-3 py-3 font-display text-2xl text-foreground hover:bg-secondary"
+                    >
+                      {item.label}
+                    </Link>
+                  ),
+                )}
               </div>
               <div className="mt-8 flex flex-col gap-3 px-3">
                 {isAdmin && (
