@@ -27,6 +27,22 @@ export const Route = createFileRoute("/_authenticated/admin/clientes")({
       context.queryClient.ensureQueryData(adminSubscriptionChargesQuery),
       context.queryClient.ensureQueryData(adminPlansQuery),
     ]),
+  head: () => ({
+    meta: [
+      { title: "Clientes — Administração Cia Cap" },
+      {
+        name: "description",
+        content: "Gestão de clientes, pedidos e respostas do questionário Cia Cap.",
+      },
+      { property: "og:title", content: "Clientes — Administração Cia Cap" },
+      {
+        property: "og:description",
+        content: "Gestão de clientes, pedidos e respostas do questionário Cia Cap.",
+      },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
+    ],
+  }),
   component: Clientes,
 });
 
@@ -207,9 +223,9 @@ function CustomerDetail({
       </section>
 
       <section className="mt-5">
-        <h3 className="eyebrow text-muted-foreground">Avaliações</h3>
+        <h3 className="eyebrow text-muted-foreground">Respostas do questionário</h3>
         {quiz.length === 0 ? (
-          <p className="mt-2 text-muted-foreground">Nenhuma avaliação salva.</p>
+          <p className="mt-2 text-muted-foreground">Nenhuma resposta salva.</p>
         ) : (
           quiz.map((r) => {
             const answers = (r.answers ?? {}) as QuizAnswers;

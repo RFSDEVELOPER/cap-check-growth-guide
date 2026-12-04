@@ -52,7 +52,7 @@ function Planos() {
               Cobrança mensal. Cancele quando quiser pela sua conta.
             </p>
             <p className="mt-3 text-center text-sm">
-              <Link to="/avaliacao" className="underline underline-offset-4 hover:text-copper">
+              <Link to="/questionario" className="underline underline-offset-4 hover:text-copper">
                 Não sabe qual escolher? Responda ao questionário
               </Link>
             </p>

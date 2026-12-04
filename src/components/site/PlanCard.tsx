@@ -81,7 +81,7 @@ export function PlanCard({
       />
       {!recommended && (
         <Link
-          to="/avaliacao"
+          to="/questionario"
           className={cn(
             "mt-3 text-center text-sm underline-offset-4 hover:underline",
             featured ? "text-forest-foreground/80" : "text-muted-foreground",

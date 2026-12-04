@@ -11,6 +11,13 @@ export const Route = createFileRoute("/privacidade")({
         name: "description",
         content: "Como a Cia Cap coleta, usa e protege seus dados pessoais, conforme a LGPD.",
       },
+      { property: "og:title", content: "Política de Privacidade — Cia Cap" },
+      {
+        property: "og:description",
+        content: "Como a Cia Cap coleta, usa e protege seus dados pessoais, conforme a LGPD.",
+      },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: Privacidade,
@@ -151,8 +158,8 @@ function Privacidade() {
           <li>retirada do consentimento e revisão de decisões automatizadas.</li>
         </ul>
         <p>
-          Em <strong>Minha conta</strong> você corrige seus dados e exclui as avaliações salvas.
-          Para os demais pedidos, incluindo a exclusão da conta, escreva para{" "}
+          Em <strong>Minha conta</strong> você corrige seus dados e exclui as respostas do
+          questionário salvas. Para os demais pedidos, incluindo a exclusão da conta, escreva para{" "}
           <Contact field="dpoEmail" />. Respondemos em até 15 dias. Alguns dados, como os de pedidos
           pagos, podem precisar ser mantidos por obrigação legal. Você também pode reclamar à
           Autoridade Nacional de Proteção de Dados (ANPD).

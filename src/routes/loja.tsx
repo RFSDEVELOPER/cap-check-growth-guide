@@ -66,12 +66,12 @@ function Loja() {
           <div>
             <h2 className="text-3xl">Não sabe por onde começar?</h2>
             <p className="mt-2 text-forest-foreground/75">
-              A avaliação gratuita indica o plano e os produtos certos para você.
+              O questionário gratuito indica o plano e os produtos certos para você.
             </p>
           </div>
           <Button asChild variant="on-forest" size="xl" className="mt-6 md:mt-0">
-            <Link to="/avaliacao">
-              Fazer avaliação <ArrowRight />
+            <Link to="/questionario">
+              Fazer questionário <ArrowRight />
             </Link>
           </Button>
         </div>

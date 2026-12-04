@@ -26,3 +26,5 @@
 
 - [ ] Verificar cobrança/Pix com comprador de teste e configurar assinatura secreta do webhook no painel — depende das configurações do Mercado Pago
 - [ ] Histórico de cobranças mensais das assinaturas — arquivo etapa3 inclui tabela, mas não inclui ligação dos avisos de cobrança
+
+- [x] Unificar questionário em `/questionario` e preservar endereço antigo; parâmetros e respostas pendentes até o login verificados sem gravar no banco.

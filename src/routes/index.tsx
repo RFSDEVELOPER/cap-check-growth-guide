@@ -134,7 +134,7 @@ function Index() {
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <Button asChild variant="pill" size="xl">
-                <Link to="/avaliacao">
+                <Link to="/questionario">
                   Responder questionário gratuito <ArrowRight />
                 </Link>
               </Button>
@@ -220,7 +220,7 @@ function Index() {
             </p>
             <p className="mx-auto mt-4 max-w-lg text-center text-xs text-muted-foreground">
               Produtos sem prescrição médica. Não sabe por onde começar?{" "}
-              <Link to="/avaliacao" className="text-foreground underline underline-offset-4">
+              <Link to="/questionario" className="text-foreground underline underline-offset-4">
                 Responda ao questionário de rotina capilar.
               </Link>
             </p>
@@ -317,7 +317,7 @@ function Index() {
               Leva 3 minutos. Sem compromisso, sem cartão de crédito.
             </p>
             <Button asChild variant="pill" size="xl" className="mt-8">
-              <Link to="/avaliacao">
+              <Link to="/questionario">
                 Responder questionário <ArrowRight />
               </Link>
             </Button>
@@ -330,7 +330,7 @@ function Index() {
       {/* Sticky mobile CTA */}
       <div className="fixed inset-x-0 bottom-0 z-30 border-t border-border bg-background/95 p-3 backdrop-blur md:hidden">
         <Button asChild variant="pill" size="xl" className="w-full">
-          <Link to="/avaliacao">
+          <Link to="/questionario">
             Responder questionário <ArrowRight />
           </Link>
         </Button>

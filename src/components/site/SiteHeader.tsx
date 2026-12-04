@@ -77,8 +77,8 @@ export function SiteHeader() {
             </Link>
           </Button>
           <Button asChild variant="pill" size="lg" className="px-5">
-            <Link to="/avaliacao">
-              Fazer avaliação <ArrowRight />
+            <Link to="/questionario">
+              Fazer questionário <ArrowRight />
             </Link>
           </Button>
         </div>
@@ -114,8 +114,8 @@ export function SiteHeader() {
                   </Button>
                 )}
                 <Button asChild variant="pill" size="xl">
-                  <Link to="/avaliacao" onClick={() => setOpen(false)}>
-                    Fazer avaliação <ArrowRight />
+                  <Link to="/questionario" onClick={() => setOpen(false)}>
+                    Fazer questionário <ArrowRight />
                   </Link>
                 </Button>
                 <Button asChild variant="pill-outline" size="xl">

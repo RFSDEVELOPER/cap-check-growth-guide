@@ -4,7 +4,7 @@ export const PUBLIC_PATHS = [
   "/planos",
   "/loja",
   "/parceiros",
-  "/avaliacao",
+  "/questionario",
   "/privacidade",
   "/termos",
   "/trocas",

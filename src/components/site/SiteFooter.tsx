@@ -40,7 +40,7 @@ export function SiteFooter() {
               </Link>
             </li>
             <li>
-              <Link to="/avaliacao" className="hover:text-copper">
+              <Link to="/questionario" className="hover:text-copper">
                 Questionário capilar
               </Link>
             </li>

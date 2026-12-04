@@ -50,3 +50,5 @@ use the editor.
 - Refund stock restoration uses recorded actual deductions and is idempotent; legacy orders without deductions require manual reconciliation to avoid inventing stock.
 - Payment retries use stored server-priced orders for at most 24 hours and verify payment and stock first; subscription replacement cancels pending provider agreements before creating another to avoid duplicate charges.
 - Define only the Cloud public URL and publishable key for both browser env access forms in Vite, with managed public defaults; this prevents missing build-time configuration from blanking the app without exposing server secrets or changing generated clients.
+
+- Keep the questionnaire at `/questionario` and retain `/avaliacao` as a permanent redirect with its original query string; legacy shared links must keep working without changing pending-answer storage.

@@ -84,7 +84,10 @@ export const Route = createFileRoute("/_authenticated/conta")({
   head: () => ({
     meta: [
       { title: "Minha conta — Cia Cap" },
-      { name: "description", content: "Seus dados, avaliações, pedidos e assinatura Cia Cap." },
+      {
+        name: "description",
+        content: "Seus dados, respostas do questionário, pedidos e assinatura Cia Cap.",
+      },
       { property: "og:title", content: "Minha conta — Cia Cap" },
       { property: "og:description", content: "Área do paciente Cia Cap." },
       { property: "og:type", content: "website" },
@@ -145,7 +148,7 @@ function Conta() {
             .from("quiz_results")
             .insert({ ...parsed, user_id: auth.user.id });
           if (!error) {
-            toast.success("Sua avaliação foi salva na conta");
+            toast.success("Suas respostas foram salvas na conta");
             queryClient.invalidateQueries({ queryKey: ["account"] });
           }
         } catch {
@@ -240,7 +243,7 @@ function Conta() {
               )}
             </Panel>
 
-            <Panel icon={ClipboardList} title="Minhas avaliações">
+            <Panel icon={ClipboardList} title="Minhas respostas do questionário">
               {data.quiz.length ? (
                 <ul className="divide-y divide-border">
                   {data.quiz.map((q) => (
@@ -257,9 +260,11 @@ function Conta() {
                 </ul>
               ) : (
                 <div>
-                  <p className="text-muted-foreground">Nenhuma avaliação salva ainda.</p>
+                  <p className="text-muted-foreground">
+                    Nenhuma resposta do questionário salva ainda.
+                  </p>
                   <Button asChild variant="pill-outline" className="mt-4">
-                    <Link to="/avaliacao">Fazer avaliação</Link>
+                    <Link to="/questionario">Fazer questionário</Link>
                   </Button>
                 </div>
               )}
@@ -357,7 +362,7 @@ function PrivacyPanel({ hasQuiz, onDone }: { hasQuiz: boolean; onDone: () => voi
       toast.error("Não foi possível excluir agora. Tente novamente ou fale com o atendimento.");
       return;
     }
-    toast.success("Suas avaliações foram excluídas.");
+    toast.success("Suas respostas do questionário foram excluídas.");
     onDone();
   }
 
@@ -377,12 +382,13 @@ function PrivacyPanel({ hasQuiz, onDone }: { hasQuiz: boolean; onDone: () => voi
         <AlertDialog>
           <AlertDialogTrigger asChild>
             <Button variant="pill-outline" size="sm" className="justify-self-start" disabled={busy}>
-              {busy && <Loader2 className="animate-spin" />} Excluir minhas avaliações
+              {busy && <Loader2 className="animate-spin" />} Excluir minhas respostas do
+              questionário
             </Button>
           </AlertDialogTrigger>
           <AlertDialogContent>
             <AlertDialogHeader>
-              <AlertDialogTitle>Excluir todas as avaliações?</AlertDialogTitle>
+              <AlertDialogTitle>Excluir todas as respostas do questionário?</AlertDialogTitle>
               <AlertDialogDescription>
                 As respostas salvas do questionário serão apagadas da sua conta. Essa ação não pode
                 ser desfeita.
