@@ -43,17 +43,35 @@ export const Route = createFileRoute("/_authenticated/admin")({
   component: AdminLayout,
 });
 
-const NAV = [
-  { to: "/admin", label: "Visão geral", icon: LayoutDashboard, exact: true },
-  { to: "/admin/pedidos", label: "Pedidos e entregas", icon: Truck },
-  { to: "/admin/produtos", label: "Produtos e estoque", icon: Package },
-  { to: "/admin/promocoes", label: "Promoções e cupons", icon: Tag },
-  { to: "/admin/planos", label: "Planos", icon: Repeat },
-  { to: "/admin/assinaturas", label: "Assinaturas", icon: CreditCard },
-  { to: "/admin/clientes", label: "Clientes", icon: Users },
-  { to: "/admin/administradores", label: "Administradores", icon: ShieldCheck },
-  { to: "/admin/afiliados", label: "Links de afiliado", icon: Link2 },
-  { to: "/admin/configuracoes", label: "Configurações", icon: Settings },
+const NAV_GROUPS = [
+  {
+    title: "Vendas",
+    items: [
+      { to: "/admin", label: "Visão geral", icon: LayoutDashboard, exact: true },
+      { to: "/admin/pedidos", label: "Pedidos", icon: Truck },
+      { to: "/admin/assinaturas", label: "Assinaturas", icon: CreditCard },
+      { to: "/admin/clientes", label: "Clientes", icon: Users },
+    ],
+  },
+  {
+    title: "Catálogo",
+    items: [
+      { to: "/admin/produtos", label: "Produtos", icon: Package },
+      { to: "/admin/planos", label: "Planos", icon: Repeat },
+      { to: "/admin/afiliados", label: "Parceiros", icon: Link2 },
+    ],
+  },
+  {
+    title: "Marketing",
+    items: [{ to: "/admin/promocoes", label: "Promoções", icon: Tag }],
+  },
+  {
+    title: "Sistema",
+    items: [
+      { to: "/admin/configuracoes", label: "Configurações", icon: Settings },
+      { to: "/admin/administradores", label: "Administradores", icon: ShieldCheck },
+    ],
+  },
 ] as const;
 
 function AdminLayout() {
@@ -88,34 +106,52 @@ function AdminLayout() {
           </div>
         </div>
         <nav
-          className="flex gap-1 overflow-x-auto border-t border-border/60 px-3 py-2 lg:hidden"
+          className="flex gap-4 overflow-x-auto border-t border-border/60 px-3 py-2 lg:hidden"
           aria-label="Administração"
         >
-          {NAV.map((item) => (
-            <Link
-              key={item.to}
-              to={item.to}
-              activeOptions={{ exact: "exact" in item }}
-              className="flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1.5 text-sm text-muted-foreground transition-colors hover:bg-secondary data-[status=active]:bg-primary data-[status=active]:text-primary-foreground"
-            >
-              <item.icon className="size-4" /> {item.label}
-            </Link>
+          {NAV_GROUPS.map((group) => (
+            <div key={group.title} className="shrink-0">
+              <p className="px-3 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+                {group.title}
+              </p>
+              <div className="mt-1 flex gap-1">
+                {group.items.map((item) => (
+                  <Link
+                    key={item.to}
+                    to={item.to}
+                    activeOptions={{ exact: "exact" in item }}
+                    className="flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1.5 text-sm text-muted-foreground transition-colors hover:bg-secondary data-[status=active]:bg-primary data-[status=active]:text-primary-foreground"
+                  >
+                    <item.icon className="size-4" /> {item.label}
+                  </Link>
+                ))}
+              </div>
+            </div>
           ))}
         </nav>
       </header>
 
       <div className="flex">
         <aside className="print:hidden sticky top-14 hidden h-[calc(100vh-3.5rem)] w-64 shrink-0 border-r border-border/70 p-4 lg:block">
-          <nav className="grid gap-1" aria-label="Administração">
-            {NAV.map((item) => (
-              <Link
-                key={item.to}
-                to={item.to}
-                activeOptions={{ exact: "exact" in item }}
-                className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground data-[status=active]:bg-primary data-[status=active]:text-primary-foreground"
-              >
-                <item.icon className="size-4" /> {item.label}
-              </Link>
+          <nav className="grid gap-5" aria-label="Administração">
+            {NAV_GROUPS.map((group) => (
+              <section key={group.title}>
+                <h2 className="px-3 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+                  {group.title}
+                </h2>
+                <div className="mt-1 grid gap-1">
+                  {group.items.map((item) => (
+                    <Link
+                      key={item.to}
+                      to={item.to}
+                      activeOptions={{ exact: "exact" in item }}
+                      className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground data-[status=active]:bg-primary data-[status=active]:text-primary-foreground"
+                    >
+                      <item.icon className="size-4" /> {item.label}
+                    </Link>
+                  ))}
+                </div>
+              </section>
             ))}
           </nav>
         </aside>

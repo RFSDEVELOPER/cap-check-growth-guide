@@ -30,3 +30,7 @@
 - [x] Unificar questionário em `/questionario` e preservar endereço antigo; parâmetros e respostas pendentes até o login verificados sem gravar no banco.
 
 - [x] Criar `/ajuda` com perguntas por assunto, reduzir a home a três perguntas e verificar navegação — navegador e 58 testes conferidos; lint de src e vite.config.ts sem erros, lint completo excedeu 10 minutos.
+
+- [x] Agrupar o menu administrativo em Vendas, Catálogo, Marketing e Sistema e renomear Afiliados para Parceiros.
+- [x] Incluir produtos ativos com estoque no sitemap, mantendo as páginas fixas quando a consulta falhar.
+- [ ] Adicionar o teste indicado no item 2(e) e executar o item 3 — aguardando o restante da tarefa, cortado após “Acrescente um teste em”.
