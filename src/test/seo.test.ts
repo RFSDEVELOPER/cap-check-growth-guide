@@ -26,4 +26,15 @@ describe("seo helpers", () => {
     expect(robots).toContain("Disallow: /conta");
     expect(robots).toContain("Sitemap: https://ciacap.com.br/sitemap.xml");
   });
+
+  it("adds one sitemap entry for each product slug path", () => {
+    const xml = buildSitemap("https://ciacap.com.br", [
+      "/loja/shampoo-exemplo-250-ml",
+      "/loja/tonico-exemplo",
+    ]);
+    expect(xml).toContain(
+      "<url><loc>https://ciacap.com.br/loja/shampoo-exemplo-250-ml</loc></url>",
+    );
+    expect(xml).toContain("<url><loc>https://ciacap.com.br/loja/tonico-exemplo</loc></url>");
+  });
 });

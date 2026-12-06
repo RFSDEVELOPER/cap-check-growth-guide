@@ -10,6 +10,8 @@ export const FAQ = [
   {
     q: "Posso cancelar a assinatura quando quiser?",
     a: "Sim. Os planos não têm fidelidade. Você pode solicitar o cancelamento pela sua conta para interromper as próximas cobranças. Confira as condições da assinatura antes de contratar.",
+    source: "/termos" as const,
+    sourceLabel: "Termos de Uso",
   },
   {
     q: "Preciso de receita médica para comprar?",
