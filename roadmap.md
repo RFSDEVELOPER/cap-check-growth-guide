@@ -29,4 +29,4 @@
 
 - [x] Unificar questionário em `/questionario` e preservar endereço antigo; parâmetros e respostas pendentes até o login verificados sem gravar no banco.
 
-- [ ] Criar `/ajuda` com perguntas por assunto, reduzir a home a três perguntas e verificar navegação.
+- [x] Criar `/ajuda` com perguntas por assunto, reduzir a home a três perguntas e verificar navegação — navegador e 58 testes conferidos; lint de src e vite.config.ts sem erros, lint completo excedeu 10 minutos.
